@@ -157,7 +157,13 @@ src/
 
 ## Adding a new team member
 
-Each team member needs their own set of Google OAuth credentials (the refresh token is per-user). The Linear API key is also personal. Steps 2–4 above are per-person. Everything else (Google Cloud project, OAuth app) can be shared within the team.
+A Claude skill is included to walk new members through setup interactively. Install it from `skills/linear-sync-onboarding/` and ask Claude:
+
+> "Set me up with the sync"
+
+Claude will collect your credentials one at a time, validate each one, and generate your `.env` file. Much faster than reading through the setup steps manually.
+
+If you prefer to set up manually: each team member needs their own Linear API key and Google OAuth refresh token. The Google Cloud project and OAuth app credentials (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) can be shared. Follow steps 2–4 above.
 
 For teams running this on GitHub Actions, use [Environments](https://docs.github.com/en/actions/deployment/targeting-different-deployment-environments/using-environments-for-deployment) to scope secrets per user, or run separate workflow jobs using a matrix.
 
@@ -166,6 +172,5 @@ For teams running this on GitHub Actions, use [Environments](https://docs.github
 ## Out of scope (v1)
 
 - Bi-directional sync (completing a Google Task does not update Linear)
-- Google Calendar event creation
 - Slack notifications
 - GitHub issues/PRs sync
