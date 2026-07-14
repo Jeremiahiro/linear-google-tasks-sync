@@ -1,0 +1,25 @@
+{
+  "name": "linear-google-tasks-sync",
+  "version": "1.0.0",
+  "description": "Syncs Linear issues assigned to you into Google Tasks",
+  "main": "src/index.ts",
+  "scripts": {
+    "sync": "ts-node bin/sync.ts",
+    "sync:dry": "SYNC_DRY_RUN=true ts-node bin/sync.ts",
+    "sync:debug": "SYNC_DEBUG=1 ts-node bin/sync.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@linear/sdk": "^30.0.0",
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
